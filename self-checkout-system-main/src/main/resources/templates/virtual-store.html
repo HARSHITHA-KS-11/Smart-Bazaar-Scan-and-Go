@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Bazaar | 3D Virtual Supermarket</title>
+    <link rel="stylesheet" th:href="@{/css/virtual-store.css}">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="storeLoadingOverlay" class="loading-overlay">
+    <div class="loading-card">
+        <div class="loading-brand-badge">SMART BAZAAR</div>
+        <h2>Entering 3D Virtual Supermarket</h2>
+        <p id="loadingStatusText">Connecting to store inventory...</p>
+        <div class="loading-bar-track">
+            <div id="loadingProgressBar" class="loading-bar-fill"></div>
+        </div>
+        <div class="loading-hints">
+            <span><strong>Step 1:</strong> Take a Shopping Trolley at the Entrance</span>
+            <span><strong>Step 2:</strong> Walk aisles, search products, and add them to your trolley</span>
+            <span><strong>Step 3:</strong> Scan &amp; bag at 3D Self-Checkout and get your receipt</span>
+        </div>
+    </div>
+</div>
+
+<!-- WebGL Unavailable Fallback -->
+<div id="webglFallback" class="webgl-fallback" style="display: none;">
+    <div class="fallback-header">
+        <div>
+            <a href="/home" class="sb-go-back" aria-label="Go Back to Home">
+                <span aria-hidden="true">←</span>
+                <span>Go Back</span>
+            </a>
+        </div>
+        <div class="fallback-title-wrap">
+            <h1>SMART BAZAAR</h1>
+            <p>3D graphics (WebGL) is unavailable on this browser. Using interactive aisle catalog instead.</p>
+        </div>
+        <div class="fallback-actions">
+            <button class="hud-btn hud-btn-orange" onclick="toggleCartDrawer(true)">
+                🛒 Cart (<span id="fallbackCartCount">0</span>)
+            </button>
+            <a href="/checkout" class="hud-btn hud-btn-green">Checkout →</a>
+        </div>
+    </div>
+    <div id="fallbackCatalog" class="fallback-catalog"></div>
+</div>
+
+<!-- 3D Viewport Container -->
+<div id="threeContainer" class="three-container"></div>
+
+<!-- Top Bar -->
+<header id="storeHud" class="store-topbar">
+    <div class="topbar-left">
+        <a href="/home" class="sb-go-back" title="Go Back to Home" aria-label="Go Back to Home">
+            <span aria-hidden="true">←</span>
+            <span>Go Back</span>
+        </a>
+        <div class="topbar-brand">
+            <span class="brand-mark">SB</span>
+            <span class="brand-name">SMART BAZAAR</span>
+        </div>
+        <span id="currentZoneLabel" class="topbar-zone">Entrance Lobby</span>
+    </div>
+
+    <!-- Product Search (Connected to MySQL /api/products/search) -->
+    <div class="topbar-search-wrap">
+        <input
+            type="text"
+            id="storeSearchInput"
+            class="topbar-search-input"
+            placeholder="Search products (e.g. Milk, Rice, Apple)..."
+            autocomplete="off">
+        <button type="button" id="storeSearchClearBtn" class="topbar-search-clear" style="display:none;" onclick="clearStoreSearch()">✕</button>
+        <div id="searchResultsPopover" class="search-results-popover" style="display: none;"></div>
+    </div>
+
+    <nav class="topbar-aisles" aria-label="Supermarket Aisles">
+        <button class="aisle-chip active" data-zone="entrance" onclick="teleportToZone('entrance')">Entrance</button>
+        <button class="aisle-chip" data-zone="aisle1" onclick="teleportToZone('aisle1')">1: Groceries</button>
+        <button class="aisle-chip" data-zone="aisle2" onclick="teleportToZone('aisle2')">2: Snacks</button>
+        <button class="aisle-chip" data-zone="aisle3" onclick="teleportToZone('aisle3')">3: Oil &amp; Spices</button>
+        <button class="aisle-chip" data-zone="aisle4" onclick="teleportToZone('aisle4')">4: Personal Care</button>
+        <button class="aisle-chip" data-zone="aisle5" onclick="teleportToZone('aisle5')">5: Beverages</button>
+        <button class="aisle-chip" data-zone="aisle6" onclick="teleportToZone('aisle6')">6: Produce</button>
+        <button class="aisle-chip" data-zone="aisle7" onclick="teleportToZone('aisle7')">7: Dairy</button>
+    </nav>
+
+    <div class="topbar-right">
+        <button id="pointerLockBtn" class="topbar-btn" onclick="togglePointerLock()" title="Toggle FPS Mouse Look">
+            🎯 FPS
+        </button>
+        <button id="toggleTouchBtn" class="topbar-btn" onclick="toggleTouchControls()" title="Show/Hide Touch Controls">
+            🎮
+        </button>
+        <button id="cartToggleBtn" class="topbar-cart-btn" onclick="toggleCartDrawer()">
+            🛒 <span id="hudCartCount" class="cart-count-badge">0</span>
+            <span id="hudCartTotal">₹0.00</span>
+        </button>
+        <button type="button" id="goSelfCheckoutBtn" class="topbar-checkout-btn" onclick="enterSelfCheckoutMode()">
+            Self-Checkout →
+        </button>
+    </div>
+</header>
+
+<!-- Stage 1: Entrance Trolley Selection Banner -->
+<div id="trolleySelectBanner" class="trolley-select-banner">
+    <div class="trolley-banner-text">
+        <strong>Welcome to Smart Bazaar!</strong>
+        <span>Click a shopping trolley in the bay ahead (or tap below) to begin shopping.</span>
+    </div>
+    <button type="button" class="trolley-take-btn" onclick="selectShoppingTrolley()">
+        🛒 Take Shopping Trolley &amp; Enter Aisles
+    </button>
+</div>
+
+<!-- Center Reticle -->
+<div id="storeCrosshair" class="store-crosshair" aria-hidden="true">
+    <div class="crosshair-ring"></div>
+    <div class="crosshair-dot"></div>
+</div>
+
+<!-- Target Quick-Peek Pill -->
+<div id="targetPeekPill" class="target-peek-pill" style="display: none;">
+    <span id="targetPeekName" class="peek-name">Product</span>
+    <span id="targetPeekPrice" class="peek-price">₹0.00</span>
+    <span class="peek-action">Click / Tap</span>
+</div>
+
+<!-- Compact Kiosk & Touchscreen Controls -->
+<div id="kioskControls" class="kiosk-controls">
+    <div class="touch-dpad" aria-label="Movement Controls">
+        <button class="dpad-btn" data-move="forward" aria-label="Walk Forward">▲</button>
+        <div class="dpad-mid-row">
+            <button class="dpad-btn" data-move="left" aria-label="Move Left">◀</button>
+            <div class="dpad-center-label">WALK</div>
+            <button class="dpad-btn" data-move="right" aria-label="Move Right">▶</button>
+        </div>
+        <button class="dpad-btn" data-move="backward" aria-label="Move Backward">▼</button>
+    </div>
+
+    <div class="touch-right-cluster">
+        <button id="inspectTargetBtn" class="inspect-btn" onclick="inspectCurrentTarget()">
+            👆 Select Item
+        </button>
+        <div class="touch-lookpad" aria-label="Look Controls">
+            <button class="look-btn" data-look="up" aria-label="Look Up">⏶</button>
+            <div class="look-mid-row">
+                <button class="look-btn" data-look="left" aria-label="Turn Left">⟲</button>
+                <div class="look-center-label">LOOK</div>
+                <button class="look-btn" data-look="right" aria-label="Turn Right">⟳</button>
+            </div>
+            <button class="look-btn" data-look="down" aria-label="Look Down">⏷</button>
+        </div>
+    </div>
+</div>
+
+<!-- Product Information Modal -->
+<div id="productModalBackdrop" class="modal-backdrop" style="display: none;" onclick="handleModalBackdropClick(event)">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+        <button class="modal-close-btn" onclick="closeProductModal()" aria-label="Close">✕</button>
+        <div class="product-modal-grid">
+            <div class="product-modal-image-box">
+                <img id="modalProductImg" src="" alt="Product Image">
+                <span id="modalProductCategory" class="modal-category-badge">Category</span>
+            </div>
+            <div class="product-modal-details">
+                <div class="modal-barcode-tag">Barcode #<span id="modalProductBarcode">-</span></div>
+                <h2 id="modalProductName">Product Name</h2>
+                <div class="modal-price-row">
+                    <span id="modalProductPrice" class="modal-price">₹0.00</span>
+                    <span id="modalProductUnit" class="modal-unit-pill">Standard Pack</span>
+                </div>
+                <div id="modalProductStock" class="stock-badge in-stock">In Stock</div>
+
+                <div class="modal-qty-section">
+                    <label>Quantity</label>
+                    <div class="qty-stepper">
+                        <button type="button" id="modalQtyDec" onclick="changeModalQty(-1)">−</button>
+                        <span id="modalQtyValue">1</span>
+                        <button type="button" id="modalQtyInc" onclick="changeModalQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="modalAddToCartBtn" class="add-to-cart-btn" onclick="addSelectedProductToCart()">
+                        🛒 Pick Up &amp; Add to Trolley
+                    </button>
+                    <button type="button" class="continue-btn" onclick="closeProductModal()">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Cart Drawer -->
+<aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-drawer-header">
+        <div>
+            <h3>🛒 Virtual Trolley Cart</h3>
+            <span id="drawerItemSummary" class="drawer-subtitle">0 items in trolley</span>
+        </div>
+        <button class="drawer-close-btn" onclick="toggleCartDrawer(false)" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div id="drawerCartItems" class="cart-drawer-items">
+        <div class="empty-cart-state">
+            <div class="empty-cart-icon">🛒</div>
+            <p>Your trolley is empty.</p>
+            <span>Pick up products from the shelves to place them in your trolley.</span>
+        </div>
+    </div>
+
+    <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <strong id="drawerSubtotal">₹0.00</strong>
+        </div>
+        <div class="cart-summary-row">
+            <span>GST (18%)</span>
+            <strong id="drawerTax">₹0.00</strong>
+        </div>
+        <div class="cart-summary-row cart-grand-total">
+            <span>Total Amount</span>
+            <strong id="drawerTotal">₹0.00</strong>
+        </div>
+        <button type="button" class="checkout-cta-btn" onclick="enterSelfCheckoutMode()">
+            Go to 3D Self-Checkout Counter →
+        </button>
+        <a href="/checkout" class="drawer-secondary-link">Open Barcode / Camera Scanner Page</a>
+        <button type="button" class="drawer-continue-btn" onclick="toggleCartDrawer(false)">Continue Shopping</button>
+    </div>
+</aside>
+
+<!-- Stage 3 & 4: 3D Self-Checkout Kiosk Panel -->
+<aside id="checkoutStationPanel" class="checkout-station-panel" style="display: none;" aria-label="Self Checkout Station">
+    <div class="station-header">
+        <div>
+            <span class="station-badge">SMART BAZAAR POS</span>
+            <h3>Self-Checkout Scanner</h3>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="exitSelfCheckoutMode()" title="Return to Aisles">✕</button>
+    </div>
+
+    <div class="station-status-strip">
+        <span id="stationProgressText">Ready to scan items from your trolley</span>
+    </div>
+
+    <div class="station-scan-actions">
+        <button type="button" id="scanNextBtn" class="station-scan-btn" onclick="scanNextTrolleyItem()">
+            🔍 Scan Next Item
+        </button>
+        <button type="button" id="scanAllBtn" class="station-scan-all-btn" onclick="scanAllTrolleyItems()">
+            ⚡ Scan &amp; Bag All
+        </button>
+    </div>
+
+    <div id="stationItemsList" class="station-items-list"></div>
+
+    <div class="station-totals">
+        <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <strong id="stationSubtotal">₹0.00</strong>
+        </div>
+        <div class="cart-summary-row">
+            <span>GST (18%)</span>
+            <strong id="stationTax">₹0.00</strong>
+        </div>
+        <div class="cart-summary-row cart-grand-total">
+            <span>Amount Due</span>
+            <strong id="stationTotal">₹0.00</strong>
+        </div>
+    </div>
+
+    <div class="station-payment-box">
+        <label for="stationPaymentMethod">Payment Method</label>
+        <select id="stationPaymentMethod" class="station-select">
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="Cash">Cash</option>
+        </select>
+        <button type="button" id="completePaymentBtn" class="station-pay-btn" onclick="completeVirtualPayment()" disabled>
+            💳 Pay &amp; Generate Receipt
+        </button>
+        <div class="station-footer-links">
+            <button type="button" class="station-back-link" onclick="exitSelfCheckoutMode()">← Back to Aisles</button>
+            <a href="/checkout" class="station-back-link">2D Barcode / Voice Checkout</a>
+        </div>
+    </div>
+</aside>
+
+<!-- Payment Processing & Success Overlay -->
+<div id="paymentStatusOverlay" class="payment-status-overlay" style="display: none;">
+    <div class="payment-status-card">
+        <div id="paymentSpinnerIcon" class="payment-spinner"></div>
+        <h3 id="paymentStatusTitle">Processing Payment...</h3>
+        <p id="paymentStatusSubtitle">Saving transaction and generating your official receipt.</p>
+    </div>
+</div>
+
+<!-- Toast Notifications -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Audio Feedback -->
+<audio id="beepSound" preload="auto">
+    <source th:src="@{/audio/beep.mp3}" type="audio/mpeg">
+</audio>
+<audio id="successSound" preload="auto">
+    <source th:src="@{/audio/success.mp3}" type="audio/mpeg">
+</audio>
+
+<script th:src="@{/js/three.min.js}"></script>
+<script th:src="@{/js/virtual-store.js}"></script>
+</body>
+</html>

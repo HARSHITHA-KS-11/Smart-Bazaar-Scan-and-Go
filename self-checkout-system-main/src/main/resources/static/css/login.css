@@ -1,0 +1,643 @@
+:root {
+    --sb-sage: #DCE8DF;
+    --sb-forest: #064E3B;
+    --sb-forest-hover: #053E2F;
+    --sb-cream: #F5F0E6;
+    --sb-orange: #E87532;
+    --sb-orange-hover: #CF5F20;
+    --sb-ink: #173D32;
+    --sb-muted: #52665B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+body.login-page {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 16px;
+    background-color: var(--sb-sage);
+    font-family: "Poppins", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--sb-ink);
+}
+
+/* Shared Go Back Button */
+.sb-go-back {
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 18px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid var(--sb-forest);
+    color: var(--sb-forest);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(6, 78, 59, 0.12);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.sb-go-back:hover {
+    background: var(--sb-forest);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(6, 78, 59, 0.18);
+}
+
+.sb-go-back:active {
+    transform: translateY(0);
+}
+
+.sb-go-back-arrow {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* Floating 3D Grocery Background Layer */
+.floating-groceries {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.grocery-item {
+    position: absolute;
+    height: auto;
+    user-select: none;
+    will-change: transform;
+    filter: drop-shadow(0 12px 16px rgba(6, 78, 59, 0.14));
+}
+
+/* Keyframes for gentle independent floating */
+@keyframes floatGentleA {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(var(--r-start, -2deg));
+    }
+    50% {
+        transform: translate3d(3px, -11px, 0) rotate(var(--r-mid, 2deg));
+    }
+    100% {
+        transform: translate3d(-2px, 6px, 0) rotate(var(--r-end, -1deg));
+    }
+}
+
+@keyframes floatGentleB {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(var(--r-start, 2deg));
+    }
+    50% {
+        transform: translate3d(-4px, 10px, 0) rotate(var(--r-mid, -2deg));
+    }
+    100% {
+        transform: translate3d(3px, -7px, 0) rotate(var(--r-end, 1deg));
+    }
+}
+
+@keyframes floatGentleC {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(var(--r-start, -1deg));
+    }
+    50% {
+        transform: translate3d(2px, -9px, 0) rotate(var(--r-mid, 2.5deg));
+    }
+    100% {
+        transform: translate3d(-3px, 8px, 0) rotate(var(--r-end, -2deg));
+    }
+}
+
+/* Natural scattered positions around centered login card */
+.item-leaf-top-left {
+    top: 15%;
+    left: 3.5%;
+    width: 44px;
+    --r-start: -8deg;
+    --r-mid: 4deg;
+    --r-end: -4deg;
+    animation: floatGentleA 7.4s ease-in-out -1.2s infinite alternate;
+}
+
+.item-banana {
+    top: 6%;
+    left: 12.5%;
+    width: 112px;
+    --r-start: -3deg;
+    --r-mid: 3deg;
+    --r-end: -1deg;
+    animation: floatGentleB 8.2s ease-in-out -2.4s infinite alternate;
+}
+
+.item-tomato {
+    top: 6%;
+    left: 25.5%;
+    width: 80px;
+    --r-start: 2deg;
+    --r-mid: -3deg;
+    --r-end: 1deg;
+    animation: floatGentleC 6.8s ease-in-out -0.8s infinite alternate;
+}
+
+.item-bread {
+    top: 1.5%;
+    left: 45.5%;
+    width: 96px;
+    --r-start: -2deg;
+    --r-mid: 2deg;
+    --r-end: -1deg;
+    animation: floatGentleA 8.6s ease-in-out -3.5s infinite alternate;
+}
+
+.item-leaf-top-mid {
+    top: 13%;
+    left: 56%;
+    width: 34px;
+    --r-start: 4deg;
+    --r-mid: -6deg;
+    --r-end: 2deg;
+    animation: floatGentleB 6.2s ease-in-out -1.8s infinite alternate;
+}
+
+.item-grapes {
+    top: 3%;
+    right: 26%;
+    width: 104px;
+    --r-start: -2deg;
+    --r-mid: 2.5deg;
+    --r-end: -1.5deg;
+    animation: floatGentleC 7.9s ease-in-out -4.1s infinite alternate;
+}
+
+.item-broccoli {
+    top: 8.5%;
+    right: 13.5%;
+    width: 98px;
+    --r-start: 1.5deg;
+    --r-mid: -2.5deg;
+    --r-end: 2deg;
+    animation: floatGentleA 7.2s ease-in-out -2.1s infinite alternate;
+}
+
+.item-carrot {
+    top: 4%;
+    right: 2%;
+    width: 132px;
+    --r-start: -3deg;
+    --r-mid: 2deg;
+    --r-end: -2deg;
+    animation: floatGentleB 8.8s ease-in-out -5.2s infinite alternate;
+}
+
+.item-red-capsicum {
+    top: 25%;
+    left: 3%;
+    width: 86px;
+    --r-start: -4deg;
+    --r-mid: 2deg;
+    --r-end: -2deg;
+    animation: floatGentleC 7.5s ease-in-out -3.0s infinite alternate;
+}
+
+.item-leafy-greens {
+    top: 24%;
+    left: 16%;
+    width: 108px;
+    --r-start: 2deg;
+    --r-mid: -3deg;
+    --r-end: 1.5deg;
+    animation: floatGentleA 8.4s ease-in-out -0.6s infinite alternate;
+}
+
+.item-leaf-mid-left {
+    top: 32%;
+    left: 28%;
+    width: 34px;
+    --r-start: -5deg;
+    --r-mid: 6deg;
+    --r-end: -3deg;
+    animation: floatGentleB 6.5s ease-in-out -2.9s infinite alternate;
+}
+
+.item-milk {
+    top: 44%;
+    left: 9%;
+    width: 98px;
+    --r-start: -2deg;
+    --r-mid: 2.5deg;
+    --r-end: -1deg;
+    animation: floatGentleA 7.7s ease-in-out -4.7s infinite alternate;
+}
+
+.item-leaf-edge-left {
+    top: 52%;
+    left: 2.2%;
+    width: 40px;
+    --r-start: 6deg;
+    --r-mid: -4deg;
+    --r-end: 3deg;
+    animation: floatGentleC 6.9s ease-in-out -1.4s infinite alternate;
+}
+
+.item-yellow-capsicum {
+    top: 42%;
+    left: 23.5%;
+    width: 88px;
+    --r-start: 2deg;
+    --r-mid: -2.5deg;
+    --r-end: 1deg;
+    animation: floatGentleB 7.1s ease-in-out -3.8s infinite alternate;
+}
+
+.item-eggs {
+    bottom: 18%;
+    left: 18.5%;
+    width: 112px;
+    --r-start: -1.5deg;
+    --r-mid: 2deg;
+    --r-end: -1deg;
+    animation: floatGentleC 8.5s ease-in-out -2.2s infinite alternate;
+}
+
+.item-rice-wheat {
+    bottom: 4%;
+    left: 3%;
+    width: 186px;
+    --r-start: -1deg;
+    --r-mid: 1.5deg;
+    --r-end: -0.5deg;
+    animation: floatGentleA 9.2s ease-in-out -4.4s infinite alternate;
+}
+
+.item-leaf-bottom-left {
+    bottom: 8%;
+    left: 27%;
+    width: 44px;
+    --r-start: -4deg;
+    --r-mid: 5deg;
+    --r-end: -2deg;
+    animation: floatGentleB 6.6s ease-in-out -0.9s infinite alternate;
+}
+
+.item-cheese {
+    top: 25%;
+    right: 22%;
+    width: 92px;
+    --r-start: 3deg;
+    --r-mid: -2.5deg;
+    --r-end: 2deg;
+    animation: floatGentleC 7.6s ease-in-out -5.6s infinite alternate;
+}
+
+.item-apple {
+    top: 43%;
+    right: 23.5%;
+    width: 80px;
+    --r-start: -2.5deg;
+    --r-mid: 2deg;
+    --r-end: -1deg;
+    animation: floatGentleA 6.9s ease-in-out -1.7s infinite alternate;
+}
+
+.item-orange {
+    top: 38%;
+    right: 11%;
+    width: 96px;
+    --r-start: 2deg;
+    --r-mid: -2deg;
+    --r-end: 1deg;
+    animation: floatGentleB 8.1s ease-in-out -3.1s infinite alternate;
+}
+
+.item-oil-bottle {
+    top: 36%;
+    right: 2%;
+    width: 72px;
+    --r-start: -2deg;
+    --r-mid: 2.5deg;
+    --r-end: -1.5deg;
+    animation: floatGentleC 8.9s ease-in-out -2.6s infinite alternate;
+}
+
+.item-lentils {
+    bottom: 20%;
+    right: 18%;
+    width: 118px;
+    --r-start: 1.5deg;
+    --r-mid: -2deg;
+    --r-end: 1deg;
+    animation: floatGentleA 7.8s ease-in-out -4.9s infinite alternate;
+}
+
+.item-grains-scoop {
+    bottom: 4%;
+    right: 15.5%;
+    width: 118px;
+    --r-start: -2deg;
+    --r-mid: 2deg;
+    --r-end: -1deg;
+    animation: floatGentleB 7.3s ease-in-out -1.1s infinite alternate;
+}
+
+.item-flour {
+    bottom: 4%;
+    right: 2%;
+    width: 142px;
+    --r-start: 1deg;
+    --r-mid: -1.5deg;
+    --r-end: 1deg;
+    animation: floatGentleC 9.0s ease-in-out -3.7s infinite alternate;
+}
+
+.item-onion {
+    bottom: 3%;
+    left: 65%;
+    width: 102px;
+    --r-start: -2deg;
+    --r-mid: 2deg;
+    --r-end: -1deg;
+    animation: floatGentleA 7.5s ease-in-out -2.8s infinite alternate;
+}
+
+/* Central Login Card */
+.login-box {
+    position: relative;
+    z-index: 10;
+    width: 400px;
+    max-width: 94%;
+    padding: 32px 34px 28px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1px solid rgba(6, 78, 59, 0.08);
+    box-shadow: 0 20px 50px rgba(6, 78, 59, 0.16);
+}
+
+.login-box h1 {
+    margin: 0 0 8px;
+    color: var(--sb-forest);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+}
+
+.login-brand-accent {
+    color: var(--sb-orange);
+}
+
+.login-subtitle {
+    margin: 0 0 18px;
+    color: var(--sb-muted);
+    font-size: 0.96rem;
+    font-weight: 500;
+}
+
+.login-box input[type="tel"],
+.login-box input[type="text"] {
+    width: 100%;
+    padding: 13px 15px;
+    margin: 8px 0 4px;
+    border: 1px solid #C8D6CD;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: var(--sb-ink);
+    background: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-box input::placeholder {
+    color: #7D8E84;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: var(--sb-forest);
+    box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.14);
+}
+
+.login-box button[type="submit"] {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--sb-forest);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.login-box button[type="submit"]:hover {
+    background: var(--sb-forest-hover);
+    transform: translateY(-1px);
+}
+
+.login-box button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.error {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #FDECEA;
+    color: #B42318;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.success {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #E8F5E9;
+    color: #0B6E3A;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.demo {
+    background: var(--sb-cream);
+    border: 1px solid #E5DCCB;
+    color: var(--sb-forest);
+    padding: 11px 14px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 14px 0 8px;
+}
+
+.demo strong {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--sb-orange);
+}
+
+.demo h2 {
+    margin: 4px 0 2px;
+    font-size: 1.52rem;
+    letter-spacing: 0.12em;
+    color: var(--sb-forest);
+}
+
+.demo p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--sb-muted);
+}
+
+.login-footer-text {
+    margin: 18px 0 0;
+    color: var(--sb-muted);
+    font-size: 0.92rem;
+}
+
+.login-footer-text a {
+    color: var(--sb-orange);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.login-footer-text a:hover {
+    color: var(--sb-orange-hover);
+}
+
+/* Tablet Layout: keep outer items clear of center card */
+@media (max-width: 1120px) {
+    .item-tomato,
+    .item-yellow-capsicum,
+    .item-leaf-mid-left,
+    .item-cheese,
+    .item-apple,
+    .item-leaf-top-mid {
+        display: none;
+    }
+
+    .grocery-item {
+        transform: scale(0.86);
+    }
+}
+
+/* Mobile Layout: fewer smaller items along top/bottom edges, card always unobstructed */
+@media (max-width: 720px) {
+    body.login-page {
+        padding: 84px 16px 96px;
+    }
+
+    .item-leaf-top-left,
+    .item-leaf-edge-left,
+    .item-leaf-bottom-left,
+    .item-red-capsicum,
+    .item-leafy-greens,
+    .item-milk,
+    .item-eggs,
+    .item-broccoli,
+    .item-oil-bottle,
+    .item-grains-scoop,
+    .item-lentils {
+        display: none;
+    }
+
+    .sb-go-back {
+        top: 14px;
+        left: 14px;
+        min-height: 40px;
+        padding: 7px 14px;
+        font-size: 0.88rem;
+    }
+
+    .item-banana {
+        top: 66px;
+        left: 14px;
+        width: 58px;
+    }
+
+    .item-bread {
+        top: 12px;
+        left: 56%;
+        margin-left: -36px;
+        width: 72px;
+    }
+
+    .item-carrot {
+        top: 10px;
+        right: 14px;
+        width: 72px;
+    }
+
+    .item-grapes {
+        display: none;
+    }
+
+    .item-rice-wheat {
+        top: auto;
+        bottom: 10px;
+        left: 10px;
+        width: 92px;
+    }
+
+    .item-onion {
+        top: auto;
+        bottom: 10px;
+        left: 50%;
+        margin-left: -32px;
+        width: 64px;
+    }
+
+    .item-flour {
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        width: 80px;
+    }
+
+    .item-orange {
+        top: 90px;
+        bottom: auto;
+        right: 22px;
+        width: 54px;
+    }
+
+    .login-box {
+        padding: 30px 24px 28px;
+    }
+
+    .login-box h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .grocery-item {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .login-box button[type="submit"] {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Self Checkout System</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body class="scan-go-page">
+
+
+
+
+
+<!-- Loading Spinner -->
+<div id="loadingSpinner" class="spinner-overlay">
+
+    <div class="text-center">
+
+        <div class="loader"></div>
+
+        <h4 class="text-white mt-4">
+
+            Processing Payment...
+
+        </h4>
+
+    </div>
+
+</div>
+
+<!-- Success Popup -->
+<div id="successPopup" class="success-popup">
+
+    <div class="checkmark-container">
+
+        <svg
+                class="checkmark"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 52 52">
+
+            <circle
+                    class="checkmark-circle"
+                    cx="26"
+                    cy="26"
+                    r="25"
+                    fill="none"/>
+
+            <path
+                    class="checkmark-check"
+                    fill="none"
+                    d="M14 27l7 7 17-17"/>
+
+        </svg>
+
+    </div>
+
+    <h2>
+
+        PAYMENT SUCCESSFUL
+
+    </h2>
+
+    <hr>
+
+    <h5>
+
+        Amount Paid
+
+    </h5>
+
+    <h3
+            id="popupAmount"
+            class="text-success">
+
+        ₹0.00
+
+    </h3>
+
+    <h5 class="mt-3">
+
+        Payment Method
+
+    </h5>
+
+    <h4 id="popupMethod">
+
+        Cash
+
+    </h4>
+
+    <hr>
+
+    <p class="text-muted">
+
+        Generating Receipt...
+
+    </p>
+
+</div>
+<div class="container mt-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <a href="/home" id="checkoutGoBackBtn" class="sb-go-back" aria-label="Go Back">
+            <span aria-hidden="true">←</span>
+            <span>Go Back</span>
+        </a>
+        <a href="/virtual-store" class="btn btn-success fw-bold">
+            🏬 Browse 3D Supermarket
+        </a>
+    </div>
+
+    <div class="text-center mb-4">
+
+        <h1 class="store-title">
+
+            SMART BAZAAR — SCAN &amp; GO
+
+        </h1>
+
+        <p class="store-subtitle">
+
+            Self-Checkout • Scan • Pay • Go
+
+        </p>
+
+    </div>
+
+    <!-- Barcode Scan -->
+
+    <div class="card p-4 mb-4">
+
+        <h4 class="mb-3">
+
+            Scan Barcode
+
+        </h4>
+
+        <div class="input-group flex-wrap gap-2">
+
+            <input
+                    type="text"
+                    id="barcodeInput"
+                    class="form-control"
+                    inputmode="numeric"
+                    maxlength="14"
+                    placeholder="Scan / Enter Barcode (e.g. 13-digit EAN-13)">
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button
+                        class="btn btn-sb-scan"
+                        onclick="scanBarcode()">
+
+                    Scan Product
+
+                </button>
+
+                <button
+                        class="btn btn-sb-scan-outline"
+                        onclick="openCamera()">
+
+                    📷 Open Camera
+
+                </button>
+
+                <button
+                        id="voiceButton"
+                        class="btn btn-warning"
+                        onclick="startVoiceSearch()">
+
+                    🎤 Voice
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scanned Product Details Card -->
+    <div id="scannedProductCard" class="card p-4 mb-4 shadow-sm" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">📦 Scanned Product Details</h4>
+            <button type="button" class="btn-close" aria-label="Close"
+                    onclick="document.getElementById('scannedProductCard').style.display='none'"></button>
+        </div>
+        <div class="row align-items-center g-3">
+            <div class="col-md-3 text-center">
+                <img id="scannedProductImg" src="" alt="Scanned Product"
+                     style="max-width:100%; max-height:150px; object-fit:contain; border-radius:10px; background:#fff; padding:8px;">
+            </div>
+            <div class="col-md-6">
+                <span id="scannedProductCategory" class="badge bg-success mb-2">Category</span>
+                <h4 id="scannedProductName" class="fw-bold mb-1">Product Name</h4>
+                <p class="text-muted mb-1">Barcode: <strong id="scannedProductBarcode">-</strong></p>
+                <p id="scannedProductItemNoRow" class="text-muted mb-1" style="display: none;">Item No.: <strong id="scannedProductItemNo">-</strong></p>
+                <p class="mb-1">Unit: <strong id="scannedProductUnit">-</strong></p>
+                <p class="mb-0">Availability: <strong id="scannedProductStock">-</strong></p>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <div class="text-success fw-bold fs-3 mb-2" id="scannedProductPrice">₹0.00</div>
+                <button type="button" id="scannedAddToCartBtn" class="btn btn-primary w-100"
+                        onclick="addScannedCardProductToCart()">
+                    🛒 Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Search Results -->
+<div id="voiceResultsCard" class="card p-4 mb-4 shadow-sm"
+     style="display: none;">
+
+    <h4 class="mb-3">🎤 Voice Search Results</h4>
+
+    <p id="voiceSearchQuery" class="text-muted"></p>
+
+    <div id="voiceResultsBody" class="row g-3"></div>
+
+</div>
+
+    <!-- Cart -->
+
+    <div class="card p-4">
+
+        <h3 class="mb-4">
+
+            Shopping Cart
+
+        </h3>
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+            <tr>
+
+                <th>Product</th>
+
+                <th>Quantity</th>
+
+                <th>Price</th>
+
+                <th>Total</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="cartBody">
+
+            </tbody>
+
+        </table>
+
+        <div class="checkout-summary-panel p-3 mt-3 rounded-3">
+            <div class="text-end mb-3">
+
+                <h5 class="mb-1">
+
+                    Subtotal :
+
+                    ₹ <span id="subtotal">0.00</span>
+
+                </h5>
+
+                <h5 class="mb-2">
+
+                    GST (18%) :
+
+                    ₹ <span id="tax">0.00</span>
+
+                </h5>
+
+                <h3 class="text-success mb-0 fw-bold">
+
+                    Grand Total :
+
+                    ₹ <span id="total">0.00</span>
+
+                </h3>
+
+            </div>
+
+            <hr class="my-3">
+
+            <div class="row align-items-end g-3">
+
+                <div class="col-md-6">
+
+                    <label class="fw-bold mb-2">
+
+                        Payment Method
+
+                    </label>
+
+                    <select
+                            id="paymentMethod"
+                            class="form-select">
+
+                        <option value="Cash">
+
+                            Cash
+
+                        </option>
+
+                        <option value="Card">
+
+                            Card
+
+                        </option>
+
+                        <option value="UPI">
+
+                            UPI
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 d-grid">
+
+                    <button
+                            class="btn btn-success btn-lg"
+                            onclick="checkout()">
+
+                        Proceed To Checkout
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Frequently Bought Together -->
+
+    <div id="recommendationsCard" class="card p-4 mt-4" style="display:none;">
+
+        <h4 class="mb-3">
+
+            🛒 Frequently Bought Together
+
+        </h4>
+
+        <div id="recommendationsBody" class="row g-3">
+
+        </div>
+
+    </div>
+
+    <!-- Recommended Products -->
+
+    <div id="recommendedProductsCard" class="card p-4 mt-4" style="display:none;">
+
+        <h4 class="mb-3">
+
+            🚀 Recommended Products
+
+        </h4>
+
+        <div id="popularGroup" class="mb-4" style="display:none;">
+
+            <h6 class="text-muted mb-2">🔥 Popular Products</h6>
+
+            <div id="popularBody" class="row g-3"></div>
+
+        </div>
+
+        <div id="basedOnCartGroup" class="mb-4" style="display:none;">
+
+            <h6 class="text-muted mb-2">🛒 Based on Your Cart</h6>
+
+            <div id="basedOnCartBody" class="row g-3"></div>
+
+        </div>
+
+        <div id="sameCategoryGroup" class="mb-4" style="display:none;">
+
+            <h6 class="text-muted mb-2">📦 Similar to Last Scan</h6>
+
+            <div id="sameCategoryBody" class="row g-3"></div>
+
+        </div>
+
+        <div id="dailyPicksGroup" style="display:none;">
+
+            <h6 class="text-muted mb-2">🎲 Today's Picks</h6>
+
+            <div id="dailyPicksBody" class="row g-3"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Barcode Beep -->
+<audio id="beepSound">
+    <source th:src="@{/audio/beep.mp3}" type="audio/mpeg">
+</audio>
+
+<!-- Payment Success Sound -->
+<audio id="successSound">
+    <source th:src="@{/audio/success.mp3}" type="audio/mpeg">
+</audio>
+
+<!-- Camera Scanner Modal -->
+
+<div
+        class="modal fade"
+        id="cameraModal"
+        tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    📷 Scan Barcode
+
+                </h5>
+
+                <button
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="cameraStatusText" class="text-muted small mb-2">
+                    Point camera steadily at the EAN-13 barcode (15–25 cm away).
+                </p>
+
+                <div id="reader"></div>
+
+                <div class="mt-3 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <span class="small text-muted">Blurry webcam? Scan from a barcode photo instead:</span>
+                    <label class="btn btn-outline-primary btn-sm mb-0" style="cursor:pointer;">
+                        📁 Upload Barcode Photo
+                        <input type="file" id="barcodeImageFile" accept="image/*" hidden
+                               onchange="scanBarcodeFromFile(event)">
+                    </label>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- UPI Demo Payment Simulation Modal -->
+<div class="modal fade" id="upiDemoModal" tabindex="-1" aria-labelledby="upiDemoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background:#F5F0E6; color:#173D32; border:1px solid #C5D8CC;">
+            <div class="modal-header" style="background:#064E3B; color:#FFFFFF;">
+                <h5 class="modal-title" id="upiDemoModalLabel">📱 UPI Demo Payment Simulation</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning py-2 px-3 small mb-3">
+                    <strong>Demo Simulation Only:</strong> This is a simulated UPI checkout step. No real bank transfer or real money movement occurs.
+                </div>
+                <div class="p-3 rounded mb-3" style="background:#FFFFFF; border:1px solid #C5D8CC;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted">Merchant Demo UPI ID</span>
+                        <strong style="color:#064E3B;">smartbazaar@upi</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted">Payable Amount (incl. GST)</span>
+                        <strong id="upiDemoAmount" class="fs-4" style="color:#E87532;">₹0.00</strong>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label for="upiDemoVpa" class="form-label fw-semibold">Customer Demo UPI ID</label>
+                    <input type="text" id="upiDemoVpa" class="form-control" value="customer@upi" placeholder="example@upi">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmUpiDemoBtn" class="btn btn-success fw-bold"
+                        onclick="confirmUpiDemoPayment()">
+                    Confirm Demo UPI Payment
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/html5-qrcode.min.js}"></script>
+<script th:src="@{/js/theme.js}"></script>
+<script th:src="@{/js/checkout.js}"></script>
+<script>
+    (function () {
+        const backBtn = document.getElementById("checkoutGoBackBtn");
+        if (!backBtn || !document.referrer) return;
+        try {
+            const refUrl = new URL(document.referrer);
+            if (refUrl.origin === window.location.origin && refUrl.pathname === "/virtual-store") {
+                backBtn.setAttribute("href", "/virtual-store");
+            }
+        } catch (e) {
+            // Keep default /home fallback
+        }
+    })();
+</script>
+
+</body>
+
+</html>

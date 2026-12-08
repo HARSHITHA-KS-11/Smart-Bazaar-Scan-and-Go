@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Bazaar | Meal Planner</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #EEF5F0;
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23064E3B' stroke-opacity='0.045' stroke-width='1.2'%3E%3Cpath d='M28 58c0-16 14-28 28-28-2 16-14 28-28 28Z'/%3E%3Cpath d='M86 88c-12 0-22-10-22-22 12 0 22 10 22 22Z'/%3E%3Ccircle cx='88' cy='32' r='8'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(155deg, #E8F2EB 0%, #F6FAF7 52%, #E2EFE6 100%);
+            color: #173D32;
+            min-height: 100vh;
+            padding: 25px;
+            overflow-x: hidden;
+        }
+
+        .kitchen-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .kitchen-item {
+            position: absolute;
+            height: auto;
+            opacity: 0.38;
+            filter: drop-shadow(0 10px 14px rgba(6, 78, 59, 0.12));
+        }
+
+        .kitchen-tomato { top: 6%; left: 16px; width: 78px; transform: rotate(-8deg); }
+        .kitchen-leaf-l { top: 30%; left: 26px; width: 42px; transform: rotate(12deg); }
+        .kitchen-lentils { bottom: 26%; left: 14px; width: 100px; transform: rotate(-4deg); }
+        .kitchen-onion { bottom: 5%; left: 24px; width: 84px; transform: rotate(6deg); }
+
+        .kitchen-broccoli { top: 8%; right: 18px; width: 86px; transform: rotate(8deg); }
+        .kitchen-carrot { top: 34%; right: 16px; width: 104px; transform: rotate(-10deg); }
+        .kitchen-leafy { bottom: 24%; right: 18px; width: 92px; transform: rotate(6deg); }
+        .kitchen-grains { bottom: 5%; right: 20px; width: 96px; transform: rotate(-6deg); }
+
+        @media (max-width: 1280px) {
+            .kitchen-backdrop {
+                display: none;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .sb-go-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 9px 18px;
+            margin-bottom: 20px;
+            border-radius: 11px;
+            background: #FFFFFF;
+            border: 1.5px solid #064E3B;
+            color: #064E3B;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 14px rgba(6, 78, 59, 0.10);
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .sb-go-back:hover {
+            background: #064E3B;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        /* Header */
+
+        .header {
+            background: #064E3B;
+            padding: 30px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #DCE8DF;
+            font-size: 16px;
+        }
+
+        /* Form */
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #E4E0D5;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(23, 61, 50, 0.07);
+        }
+
+        .form-card h2 {
+            color: #064E3B;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #173D32;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 7px;
+            border: 1px solid #C9D8CE;
+            background: #ffffff;
+            color: #173D32;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #064E3B;
+            box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.10);
+        }
+
+        input::placeholder {
+            color: #929D95;
+        }
+
+        /* Button */
+
+        button {
+            background: #E87532;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #CE5F22;
+        }
+
+        /* Results */
+
+        .result {
+            background: #F0F5F0;
+            border: 1px solid #DCE8DF;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .result h2 {
+            color: #064E3B;
+            margin-bottom: 18px;
+        }
+
+        .result p {
+            color: #173D32;
+            line-height: 1.8;
+        }
+
+        .result h3 {
+            color: #064E3B;
+        }
+
+        /* Error */
+
+        .error {
+            background: #FFF0EC;
+            color: #A33C27;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            border: 1px solid #F2C9BC;
+        }
+
+        /* Cookbook Recipe Presentation */
+        .recipe-cookbook {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #C9D8CE;
+        }
+
+        .recipe-cookbook h3 {
+            margin-bottom: 16px;
+            color: #064E3B;
+        }
+
+        .recipe-section-block {
+            margin-bottom: 22px;
+        }
+
+        .recipe-section-heading {
+            font-size: 17px;
+            font-weight: 700;
+            color: #064E3B;
+            margin-bottom: 14px;
+        }
+
+        .recipe-ingredient-line {
+            margin: 0 0 12px 0;
+            font-size: 16px;
+            line-height: 1.65;
+            color: #173D32;
+        }
+
+        /* Separate Supermarket Purchase Section (no table, no per-ingredient cards) */
+        .purchase-summary-section {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px dashed #B5C8BC;
+        }
+
+        .purchase-summary-section h3 {
+            margin-bottom: 14px;
+            color: #064E3B;
+        }
+
+        .purchase-line-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .purchase-line-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #DCE8DF;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #173D32;
+        }
+
+        .purchase-line-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Total */
+
+        .total {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #064E3B;
+        }
+
+        .budget-status {
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        .within {
+            background: #DCEFE1;
+            color: #17643D;
+        }
+
+        .exceeded {
+            background: #FFF0EC;
+            color: #A33C27;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .status-available {
+            background: #DCEFE1;
+            color: #17643D;
+        }
+
+        .status-out {
+            background: #FDECEA;
+            color: #B42318;
+        }
+
+        .status-pending {
+            background: #FFF4E5;
+            color: #9A4A0B;
+            border: 1px solid #F3D1A8;
+        }
+
+        .status-not-listed {
+            background: #ECEFF1;
+            color: #455A64;
+        }
+
+        .totals-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .total-card {
+            background: #ffffff;
+            border: 1px solid #C9D8CE;
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+
+        .total-card.primary-bill {
+            border: 2px solid #064E3B;
+            background: #DCE8DF;
+        }
+
+        .total-card-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #4A6356;
+            margin-bottom: 6px;
+        }
+
+        .total-card-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: #064E3B;
+            margin-bottom: 4px;
+        }
+
+        .total-card-note {
+            font-size: 13px;
+            color: #4A6356;
+            line-height: 1.45;
+        }
+
+        .matched-product-sub {
+            display: block;
+            font-size: 12px;
+            color: #5C7266;
+            margin-top: 3px;
+        }
+
+        .pack-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #DCE8DF;
+            color: #064E3B;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .unavailable-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #FFF4E5;
+            color: #9A4A0B;
+            border: 1px solid #F3D1A8;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .unavailable-note {
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            background: #FFF4E5;
+            border: 1px solid #F3D1A8;
+            color: #8A4007;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .status-available {
+            background: #DCEFE1;
+            color: #17643D;
+        }
+
+        .status-out {
+            background: #FDECEA;
+            color: #B42318;
+        }
+
+        .status-catalog {
+            background: #E8F1EC;
+            color: #245C46;
+            border: 1px solid #C5DDD0;
+        }
+
+        .status-not-listed {
+            background: #ECEFF1;
+            color: #455A64;
+        }
+
+        .pack-origin-note {
+            font-size: 12px;
+            color: #5C7266;
+            margin-left: 4px;
+        }
+
+        @media(max-width: 720px) {
+            .totals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body class="meal-planner-page">
+
+<!-- Subtle Fresh Kitchen Backdrop -->
+<div class="kitchen-backdrop" aria-hidden="true">
+    <img th:src="@{/images/login-items/tomato.png}" alt="" class="kitchen-item kitchen-tomato">
+    <img th:src="@{/images/login-items/leaf-2.png}" alt="" class="kitchen-item kitchen-leaf-l">
+    <img th:src="@{/images/login-items/lentils.png}" alt="" class="kitchen-item kitchen-lentils">
+    <img th:src="@{/images/login-items/onion.png}" alt="" class="kitchen-item kitchen-onion">
+    <img th:src="@{/images/login-items/broccoli.png}" alt="" class="kitchen-item kitchen-broccoli">
+    <img th:src="@{/images/login-items/carrot.png}" alt="" class="kitchen-item kitchen-carrot">
+    <img th:src="@{/images/login-items/leafy-greens.png}" alt="" class="kitchen-item kitchen-leafy">
+    <img th:src="@{/images/login-items/grains-scoop.png}" alt="" class="kitchen-item kitchen-grains">
+</div>
+
+<div class="container">
+
+    <a href="/home" class="sb-go-back" aria-label="Go Back to Home">
+        <span aria-hidden="true">←</span>
+        <span>Go Back</span>
+    </a>
+
+    <!-- Header -->
+
+    <div class="header">
+        <h1>🍲 PLAN A MEAL</h1>
+        <p>Plan your meals according to your needs and budget</p>
+    </div>
+
+    <!-- Meal Form -->
+
+    <div class="form-card">
+
+        <h2>Enter Your Meal Preferences</h2>
+
+        <div class="error"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form action="/generate-meal" method="post">
+
+            <div class="form-group">
+                <label for="people">Number of People</label>
+
+                <input type="number"
+                       id="people"
+                       name="people"
+                       min="1"
+                       max="50"
+                       th:value="${people}"
+                       placeholder="Enter number of people"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="preference">Food Preference</label>
+
+                <select id="preference"
+                        name="preference"
+                        required>
+
+                    <option value="">Select preference</option>
+                    <option value="Vegetarian" th:selected="${preference == 'Vegetarian'}">Vegetarian</option>
+                    <option value="Non-Vegetarian" th:selected="${preference == 'Non-Vegetarian'}">Non-Vegetarian</option>
+                    <option value="Vegan" th:selected="${preference == 'Vegan'}">Vegan</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="budget">Your Budget (₹)</label>
+
+                <input type="number"
+                       id="budget"
+                       name="budget"
+                       min="1"
+                       step="0.01"
+                       th:value="${budget}"
+                       placeholder="Enter your budget"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="dishName">Select Your Dish</label>
+
+                <select id="dishName"
+                        name="dishName"
+                        required>
+
+                    <option value="">Choose a dish</option>
+
+                    <option th:each="dish : ${dishes}"
+                            th:value="${dish.name}"
+                            th:text="${dish.name}"
+                            th:selected="${selectedDish != null and selectedDish.name == dish.name}">
+                    </option>
+
+                </select>
+            </div>
+
+            <button type="submit">Generate Meal Plan</button>
+
+        </form>
+
+        <!-- Generated Meal Result -->
+
+        <div class="result" th:if="${selectedDish != null}">
+
+            <h2>Your Generated Meal Plan</h2>
+
+            <p>
+                <strong>Dish:</strong>
+                <span th:text="${selectedDish.name}"></span>
+            </p>
+
+            <p>
+                <strong>Food Preference:</strong>
+                <span th:text="${selectedDish.foodPreference}"></span>
+            </p>
+
+            <p>
+                <strong>Number of People:</strong>
+                <span th:text="${people}"></span>
+            </p>
+
+            <!-- Section 1: Cookbook-Style Recipe Ingredients (separate from retail packs/prices) -->
+            <div class="recipe-cookbook">
+                <h3>Ingredients</h3>
+
+                <div class="recipe-section-block" th:each="section : ${recipeSections}">
+                    <p class="recipe-section-heading" th:text="${section.heading}"></p>
+                    <p class="recipe-ingredient-line"
+                       th:each="line : ${section.lines}"
+                       th:text="${line}"></p>
+                </div>
+            </div>
+
+            <!-- Section 2: Separate Smart Bazaar Retail Pack Breakdown -->
+            <div class="purchase-summary-section">
+                <h3>Smart Bazaar Retail Pack &amp; Purchase Breakdown</h3>
+
+                <ul class="purchase-line-list">
+                    <li class="purchase-line-item" th:each="item : ${mealPlanItems}">
+                        <div>
+                            <strong th:text="${item.ingredientName}"></strong>
+                            <span class="status-badge"
+                                  th:classappend="${item.availabilityStatus == 'Available'} ? ' status-available' : (${item.availabilityStatus == 'Out of Stock'} ? ' status-out' : (${item.availabilityStatus == 'Product Not Listed'} ? ' status-not-listed' : ' status-catalog'))"
+                                  th:text="${item.availabilityStatus}">
+                            </span>
+                        </div>
+                        <div>
+                            <span>Cooking quantity required: <strong th:text="${item.cookingQuantityDisplay}"></strong></span>
+                            <span th:if="${item.matchedProductName != null}">
+                                | Matching supermarket product: <strong th:text="${item.matchedProductName}"></strong>
+                            </span>
+                            <span th:unless="${item.matchedProductName != null}">
+                                | Matching supermarket product: <strong>Not listed in catalog</strong>
+                            </span>
+                        </div>
+                        <div th:if="${item.hasPackCalculation}">
+                            Retail pack size:
+                            <span class="pack-pill" th:text="${item.retailPackSizeDisplay}"></span>
+                            <span class="pack-origin-note"
+                                  th:text="${item.packSizeVerified ? '(Verified packaging)' : '(Standard catalog size)'}"></span>
+                            | Number of packs to purchase:
+                            <strong th:text="${item.packsToPurchase == 1 ? '1 pack' : item.packsToPurchase + ' packs'}"></strong>
+                            <span th:if="${item.productPrice != null}">
+                                | Price per pack: <strong>₹<span th:text="${#numbers.formatDecimal(item.productPrice, 1, 2)}"></span></strong>
+                                | Total purchase cost: <strong>₹<span th:text="${#numbers.formatDecimal(item.totalPurchaseCost, 1, 2)}"></span></strong>
+                            </span>
+                            <span th:unless="${item.productPrice != null}">
+                                | Price per pack: <span class="pack-origin-note">Store MRP not yet assigned</span>
+                                | Total purchase cost: <span class="pack-origin-note">Excluded until priced</span>
+                            </span>
+                            | Remaining quantity after cooking:
+                            <strong th:text="${item.remainingQuantityDisplay}"></strong>
+                        </div>
+                        <div th:unless="${item.hasPackCalculation}">
+                            <span th:if="${item.matchedProductName != null}">
+                                Retail pack size: <span class="pack-pill" th:text="${item.retailPackSizeDisplay}"></span>
+                            </span>
+                            <span th:if="${item.productPrice != null}">
+                                | Price per pack: <strong>₹<span th:text="${#numbers.formatDecimal(item.productPrice, 1, 2)}"></span></strong>
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="unavailable-note" th:if="${unavailableItemCount != null and unavailableItemCount > 0}">
+                <strong th:text="${unavailableItemCount}"></strong>
+                catalog ingredient(s) use standard catalog pack calculations and are excluded from the rupee shopping bill total until store MRP or stock is confirmed.
+            </div>
+
+            <div class="totals-grid">
+                <div class="total-card">
+                    <div class="total-card-label">Estimated Recipe Consumption Cost</div>
+                    <div class="total-card-value">
+                        ₹<span th:text="${#numbers.formatDecimal(recipeConsumptionCost, 1, 2)}"></span>
+                    </div>
+                    <div class="total-card-note">
+                        Approximate prorated cost of the exact quantities used for cooking.
+                    </div>
+                </div>
+
+                <div class="total-card primary-bill">
+                    <div class="total-card-label">Actual Shopping Bill (Whole Packs)</div>
+                    <div class="total-card-value" style="color:#E87532;">
+                        ₹<span th:text="${#numbers.formatDecimal(actualShoppingBill, 1, 2)}"></span>
+                    </div>
+                    <div class="total-card-note">
+                        Full retail pack total from Smart Bazaar MySQL prices (for available packaged items).
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top:16px;">
+                <strong>Your Budget:</strong>
+                ₹<span th:text="${#numbers.formatDecimal(budget, 1, 2)}"></span>
+            </p>
+
+            <div th:if="${actualWithinBudget}"
+                 class="budget-status within">
+                Your actual retail pack bill (₹<span th:text="${#numbers.formatDecimal(actualShoppingBill, 1, 2)}"></span>) is within your budget!
+            </div>
+
+            <div th:unless="${actualWithinBudget}"
+                 class="budget-status exceeded">
+                Your actual retail pack bill (₹<span th:text="${#numbers.formatDecimal(actualShoppingBill, 1, 2)}"></span>) exceeds your budget.
+                Consider increasing your budget.
+            </div>
+
+            <p style="margin-top:20px;">
+                Please review the retail pack quantities and collect and scan products from supermarket shelves.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

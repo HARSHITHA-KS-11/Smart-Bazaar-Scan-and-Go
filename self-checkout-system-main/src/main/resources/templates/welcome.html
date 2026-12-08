@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Smart Bazaar | Scan &amp; Go</title>
+    <link rel="stylesheet" th:href="@{/css/welcome.css}">
+</head>
+<body class="welcome-body">
+
+<!-- Top Cream Navigation Bar -->
+<header class="sb-navbar">
+    <div class="sb-navbar-inner">
+        <div class="sb-brand-group">
+            <a href="/" class="sb-brand-link" aria-label="Smart Bazaar Home">
+                <svg class="sb-brand-logo" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M5 10H14L20 34H49L56 15H17" stroke="#EE5A18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M23 22H52M25 28H49" stroke="#EE5A18" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="24" cy="43" r="4" fill="#EE5A18"/>
+                    <circle cx="45" cy="43" r="4" fill="#EE5A18"/>
+                    <path d="M35 14C35 7.5 41.5 3.5 48 5.5C47.5 11.5 41.5 15 35 14Z" fill="#0A4A2E"/>
+                    <path d="M29 14C28.5 9.5 32.5 5.5 37 6.5C36.8 11 33 14.2 29 14Z" fill="#1F8A4C"/>
+                </svg>
+                <span class="sb-brand-text">
+                    <span class="sb-brand-smart">Smart</span><span class="sb-brand-bazaar">Bazaar</span>
+                </span>
+            </a>
+
+            <span class="sb-brand-divider" aria-hidden="true"></span>
+
+            <span class="sb-brand-tag">
+                <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M2 2V18M5 2V18M7 2V18M10 2V18M12 2V18M15 2V18M17 2V18M20 2V18M22 2V18" stroke="#163727" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span>Scan &amp; Go</span>
+            </span>
+        </div>
+
+        <button type="button"
+                id="welcomeMenuToggle"
+                class="sb-menu-toggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </button>
+
+        <nav id="welcomeNavActions" class="sb-nav-actions" aria-label="Main navigation">
+            <a href="/" class="sb-nav-btn sb-nav-home">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 3.2L3 10.6V20C3 20.6 3.4 21 4 21H9.5V14.5H14.5V21H20C20.6 21 21 20.6 21 20V10.6L12 3.2Z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+
+            <a href="#about" class="sb-nav-btn sb-nav-about">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 11V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="12" cy="7.8" r="1.2" fill="currentColor"/>
+                </svg>
+                <span>About</span>
+            </a>
+
+            <a href="/login" class="sb-nav-btn sb-nav-login">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M5.2 19.5C6.5 16.2 9 14.5 12 14.5C15 14.5 17.5 16.2 18.8 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <span>Login</span>
+            </a>
+
+            <a href="/register" class="sb-nav-btn sb-nav-register">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="10" cy="8.2" r="3.4" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M4 19.2C5.1 16.1 7.3 14.5 10 14.5C12.7 14.5 14.9 16.1 16 19.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M19 8V14M16 11H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Register</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<!-- Main Supermarket Hero -->
+<main>
+    <section class="sb-hero" aria-label="Smart Bazaar Welcome">
+        <div class="sb-hero-center">
+            <div class="sb-hero-panel">
+                <div class="sb-hero-cart-badge" aria-hidden="true">
+                    <svg class="sb-hero-cart-svg" viewBox="0 0 88 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 21H20M2 27H17M10 33H21" stroke="#F4AF32" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M36 6L33 11M47 4V10M58 6L61 11" stroke="#F4AF32" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M24 14H33L38 32H65L71 17H36" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M42 22H67M43 27H64" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="42" cy="40" r="3.5" fill="#FFFFFF"/>
+                        <circle cx="61" cy="40" r="3.5" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+
+                <div class="sb-welcome-kicker">
+                    <span class="sb-kicker-line" aria-hidden="true"></span>
+                    <span>Welcome to</span>
+                    <span class="sb-kicker-line" aria-hidden="true"></span>
+                </div>
+
+                <h1 class="sb-hero-title">
+                    <span class="sb-hero-title-white">Smart</span>
+                    <span class="sb-hero-title-bazaar">
+                        Bazaar
+                        <svg class="sb-title-swoosh" viewBox="0 0 280 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M8 10C88 2 186 2 272 9" stroke="#F4AF32" stroke-width="4.2" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </h1>
+
+                <div class="sb-hero-pill">
+                    <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M2 2V16M5 2V16M8 2V16M11 2V16M13 2V16M16 2V16M19 2V16M22 2V16" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <span><strong>Scan &amp; Go</strong> – Self-Checkout System</span>
+                </div>
+            </div>
+
+            <div class="sb-hero-dots" aria-label="Feature highlights">
+                <button type="button" class="sb-dot is-orange" aria-label="Highlight Scan Products"></button>
+                <button type="button" class="sb-dot is-active" aria-label="Center view"></button>
+                <button type="button" class="sb-dot" aria-label="Highlight Secure Payment"></button>
+            </div>
+        </div>
+
+        <!-- Bottom Feature Bar -->
+        <div class="sb-feature-bar" aria-label="Self-checkout workflow features">
+            <div class="sb-feature-item">
+                <div class="sb-feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12V7H10M30 7H35V12M35 28V33H30M10 33H5V28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M11 13V27M15 13V27M18 13V27M22 13V27M25 13V27M29 13V27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="sb-feature-text">
+                    <h2>Scan Products</h2>
+                    <p>Use barcode scanner</p>
+                </div>
+            </div>
+
+            <div class="sb-feature-item">
+                <div class="sb-feature-icon is-orange" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 9H11L15 26H32L36 14H13" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 19H33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="17" cy="32" r="2.8" fill="currentColor"/>
+                        <circle cx="30" cy="32" r="2.8" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="sb-feature-text">
+                    <h2>Add to Cart</h2>
+                    <p>Manage your shopping</p>
+                </div>
+            </div>
+
+            <div class="sb-feature-item">
+                <div class="sb-feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="9" width="32" height="22" rx="4" stroke="currentColor" stroke-width="2.6"/>
+                        <path d="M4 16H36" stroke="currentColor" stroke-width="4.2"/>
+                        <path d="M10 24H18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="sb-feature-text">
+                    <h2>Secure Payment</h2>
+                    <p>Multiple payment options</p>
+                </div>
+            </div>
+
+            <div class="sb-feature-item">
+                <div class="sb-feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6H31V34L27 31L23 34L20 31L17 34L13 31L9 34V6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M14 13H26M14 19H26M14 25H21" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="sb-feature-text">
+                    <h2>Get Receipt</h2>
+                    <p>Digital bill &amp; history</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="sb-about-section">
+        <div class="sb-about-container">
+            <div class="sb-about-header">
+                <span class="sb-about-tag">About Smart Bazaar</span>
+                <h2>Skip the Queue with Scan &amp; Go</h2>
+                <p>
+                    Smart Bazaar transforms your everyday supermarket visit into a fast,
+                    interactive self-checkout experience powered by live product lookup,
+                    smart meal planning, and 3D aisle browsing.
+                </p>
+            </div>
+
+            <div class="sb-about-grid">
+                <article class="sb-about-card">
+                    <h3>Scan &amp; Go Checkout</h3>
+                    <p>
+                        Scan product barcodes using your camera or enter product names by voice,
+                        update quantities in real time, and review your GST breakdown before paying.
+                    </p>
+                </article>
+
+                <article class="sb-about-card">
+                    <h3>Smart Meal Planner</h3>
+                    <p>
+                        Pick a dish, guest count, and budget to compute exact ingredient quantities
+                        and estimated grocery prices straight from the Smart Bazaar catalog.
+                    </p>
+                </article>
+
+                <article class="sb-about-card">
+                    <h3>3D Virtual Supermarket</h3>
+                    <p>
+                        Explore Groceries, Fresh Fruits &amp; Vegetables, and Dairy aisles in 3D,
+                        inspect shelf items, and add them directly to your shared shopping cart.
+                    </p>
+                </article>
+            </div>
+
+            <div class="sb-about-cta">
+                <a href="/login" class="sb-nav-btn sb-nav-home">Login with Mobile OTP</a>
+                <a href="/register" class="sb-nav-btn sb-nav-register">Register New Account</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="sb-footer">
+    Smart Bazaar | Scan &amp; Go – Self-Checkout System
+</footer>
+
+<script th:src="@{/js/welcome.js}"></script>
+</body>
+</html>

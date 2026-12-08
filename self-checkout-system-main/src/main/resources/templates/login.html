@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Bazaar | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+
+<body class="login-page">
+
+<a href="/" class="sb-go-back" aria-label="Go Back to Welcome Page">
+    <span class="sb-go-back-arrow" aria-hidden="true">←</span>
+    <span>Go Back</span>
+</a>
+
+<!-- Floating 3D-Style Grocery Illustrations -->
+<div th:replace="~{fragments/auth-groceries :: floatingGroceries}"></div>
+
+<!-- Centered Login Card -->
+<main class="login-box">
+
+    <h1>Welcome to Smart <span class="login-brand-accent">Bazaar!</span></h1>
+    <p class="login-subtitle">Scan &amp; Go – Self-Checkout System</p>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}"></p>
+
+    <p class="success"
+       th:if="${success}"
+       th:text="${success}"></p>
+
+    <!-- Send OTP Form -->
+    <form action="/send-otp" method="post">
+
+        <input type="tel"
+               name="mobileNumber"
+               placeholder="Enter 10-digit mobile number"
+               pattern="[6-9][0-9]{9}"
+               maxlength="10"
+               th:value="${mobileNumber}"
+               required>
+
+        <button type="submit">SEND OTP</button>
+
+    </form>
+
+    <!-- Display Demo OTP -->
+    <div class="demo" th:if="${demoOtp != null}">
+        <strong>DEMO OTP</strong>
+        <h2 th:text="${demoOtp}"></h2>
+        <p>Use this OTP to verify your mobile number.</p>
+    </div>
+
+    <!-- Verify OTP Form -->
+    <form action="/verify-otp"
+          method="post"
+          th:if="${demoOtp != null}">
+
+        <input type="hidden"
+               name="mobileNumber"
+               th:value="${mobileNumber}">
+
+        <input type="text"
+               name="otp"
+               placeholder="Enter 6-digit OTP"
+               pattern="[0-9]{6}"
+               maxlength="6"
+               inputmode="numeric"
+               required>
+
+        <button type="submit">VERIFY OTP</button>
+
+    </form>
+
+    <p class="login-footer-text">New customer?
+        <a href="/register">Create an account</a>
+    </p>
+
+</main>
+</body>
+</html>

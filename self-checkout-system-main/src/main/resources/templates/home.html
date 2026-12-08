@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bazaar | Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body class="kiosk-home">
+
+<!-- Floating 3D-Style Grocery Illustrations (same background as Login) -->
+<div th:replace="~{fragments/auth-groceries :: floatingGroceries}"></div>
+
+<!-- Clean Kiosk Header -->
+<header class="kiosk-topbar">
+    <div class="kiosk-topbar-inner">
+        <div class="topbar-left-group">
+            <a href="/" class="sb-go-back" aria-label="Go Back to Welcome Page">
+                <span aria-hidden="true">←</span>
+                <span>Go Back</span>
+            </a>
+
+            <div class="brand-lockup">
+                <svg class="brand-logo-svg" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M5 10H14L20 34H49L56 15H17" stroke="#E87532" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M23 22H52M25 28H49" stroke="#E87532" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="24" cy="43" r="4" fill="#E87532"/>
+                    <circle cx="45" cy="43" r="4" fill="#E87532"/>
+                    <path d="M35 14C35 7.5 41.5 3.5 48 5.5C47.5 11.5 41.5 15 35 14Z" fill="#064E3B"/>
+                    <path d="M29 14C28.5 9.5 32.5 5.5 37 6.5C36.8 11 33 14.2 29 14Z" fill="#1F8A4C"/>
+                </svg>
+                <div class="brand-copy">
+                    <span class="brand-title">Smart <span class="brand-accent">Bazaar</span></span>
+                    <span class="brand-subtitle">Scan &amp; Go – Self-Checkout System</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="topbar-right-group">
+            <div class="customer-pill">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.9"/>
+                    <path d="M5.2 19.5C6.5 16.2 9 14.5 12 14.5C15 14.5 17.5 16.2 18.8 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <span>Welcome, <strong th:text="${session.userName}">Customer</strong>!</span>
+            </div>
+
+            <form action="/logout" method="post">
+                <button type="submit" class="kiosk-logout-btn">Logout ↗</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="kiosk-main">
+
+    <!-- Hero Welcome Section -->
+    <section class="kiosk-hero" aria-label="Welcome Banner">
+        <div class="hero-content">
+            <h1>Welcome to Smart Bazaar</h1>
+            <p class="hero-subtitle">Your smarter way to shop, plan, and checkout.</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="hero-visual-frame">
+                <svg class="hero-illustration-svg" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="180" cy="122" r="96" fill="#DCE8DF"/>
+                    <circle cx="268" cy="56" r="22" fill="#DCE8DF" opacity="0.7"/>
+                    <circle cx="84" cy="176" r="14" fill="#E87532" opacity="0.22"/>
+
+                    <!-- Fresh Produce in Basket -->
+                    <path d="M132 104C122 80 132 54 152 48C164 68 158 92 132 104Z" fill="#1F8A4C"/>
+                    <path d="M156 104C150 76 164 52 182 50C190 74 180 94 156 104Z" fill="#064E3B"/>
+                    <rect x="188" y="48" width="28" height="62" rx="14" transform="rotate(14 188 48)" fill="#E39D54"/>
+                    <path d="M196 62L210 66M194 74L208 78" stroke="#F5F0E6" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Milk Carton -->
+                    <rect x="218" y="66" width="38" height="52" rx="6" fill="#FFFFFF" stroke="#064E3B" stroke-width="2.5"/>
+                    <path d="M226 66L237 52L248 66" fill="#DCE8DF" stroke="#064E3B" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="225" y="84" width="24" height="16" rx="3" fill="#DCE8DF"/>
+
+                    <!-- Red Apple -->
+                    <circle cx="122" cy="96" r="20" fill="#D9483B"/>
+                    <path d="M122 76C124 68 130 65 135 66" stroke="#064E3B" stroke-width="2.6" stroke-linecap="round"/>
+
+                    <!-- Grocery Basket -->
+                    <path d="M90 108H270L252 186C250 194 243 199 235 199H125C117 199 110 194 108 186L90 108Z" fill="#FFFFFF" stroke="#064E3B" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="82" y="102" width="196" height="14" rx="7" fill="#064E3B"/>
+                    <path d="M132 130V178M164 130V178M196 130V178M228 130V178" stroke="#DCE8DF" stroke-width="4" stroke-linecap="round"/>
+
+                    <!-- Barcode Scanner Tag -->
+                    <rect x="234" y="138" width="68" height="44" rx="10" fill="#FFFFFF" stroke="#E87532" stroke-width="2.5"/>
+                    <path d="M248 150V170M254 150V170M259 150V170M266 150V170M272 150V170M277 150V170M284 150V170M289 150V170" stroke="#173D32" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M243 160H293" stroke="#E87532" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Kiosk Service Cards -->
+    <section class="services-section" aria-label="Smart Bazaar Services">
+        <div class="section-header">
+            <div>
+                <h2>Choose How You Want to Shop</h2>
+                <p>Select a self-service station below to begin your Smart Bazaar trip.</p>
+            </div>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- 1. Plan a Meal -->
+            <a href="/meal-planner" class="service-card">
+                <div class="service-card-top">
+                    <div class="service-icon-tray tray-sage" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 24H38C38 32.8 31.8 38 24 38C16.2 38 10 32.8 10 24Z" fill="#064E3B"/>
+                            <path d="M7 24H41" stroke="#E87532" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M17 18C17 14 20 12 20 8M24 18C24 14 27 12 27 8M31 18C31 14 34 12 34 8" stroke="#064E3B" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="31" cy="29" r="3" fill="#E87532"/>
+                        </svg>
+                    </div>
+                    <h3>PLAN A MEAL</h3>
+                    <p>Plan your meals and explore ingredients based on your preferences and budget.</p>
+                </div>
+                <span class="service-cta cta-forest">Start Meal Planning →</span>
+            </a>
+
+            <!-- 2. Scan & Go -->
+            <a href="/checkout" class="service-card">
+                <div class="service-card-top">
+                    <div class="service-icon-tray tray-orange" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="7" y="11" width="34" height="26" rx="5" fill="#FFFFFF" stroke="#064E3B" stroke-width="2.8"/>
+                            <path d="M13 17V31M17 17V31M21 17V31M26 17V31M30 17V31M35 17V31" stroke="#173D32" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M10 24H38" stroke="#E87532" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>SCAN & GO</h3>
+                    <p>Scan product barcodes, manage your cart, and enjoy a faster checkout experience.</p>
+                </div>
+                <span class="service-cta cta-orange">Start Shopping →</span>
+            </a>
+
+            <!-- 3. 3D Supermarket -->
+            <a href="/virtual-store" class="service-card">
+                <div class="service-card-top">
+                    <div class="service-icon-tray tray-sage" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 17L12 9H36L40 17H8Z" fill="#E87532"/>
+                            <rect x="10" y="17" width="28" height="22" rx="2" fill="#FFFFFF" stroke="#064E3B" stroke-width="2.6"/>
+                            <rect x="15" y="23" width="8" height="10" rx="1.5" fill="#DCE8DF" stroke="#064E3B" stroke-width="2"/>
+                            <rect x="26" y="23" width="7" height="16" rx="1.5" fill="#064E3B"/>
+                            <path d="M6 39H42" stroke="#064E3B" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>3D SUPERMARKET</h3>
+                    <p>Explore supermarket aisles through an interactive 3D shopping experience.</p>
+                </div>
+                <span class="service-cta cta-forest">Explore Store →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" aria-label="How It Works">
+        <div class="how-header">
+            <h2>How It Works</h2>
+            <span class="how-badge">3 Simple Steps</span>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-item">
+                <span class="step-number">1</span>
+                <div>
+                    <h3>Plan or Browse</h3>
+                    <p>Check exact retail pack sizes in Meal Planner or walk aisles in the 3D Supermarket.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">2</span>
+                <div>
+                    <h3>Scan Products</h3>
+                    <p>Scan item barcodes with the camera or search by voice to add products to your cart.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <span class="step-number">3</span>
+                <div>
+                    <h3>Checkout</h3>
+                    <p>Review your digital bill, pay with UPI, Card, or Cash, and receive your receipt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="kiosk-footer">
+        <strong>Smart Bazaar</strong> · Scan &amp; Go – Self-Checkout System · Smart Shopping, Easy Living
+    </footer>
+
+</main>
+
+</body>
+</html>

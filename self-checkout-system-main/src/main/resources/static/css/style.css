@@ -1,0 +1,682 @@
+
+/* =========================================================
+   SELF CHECKOUT SYSTEM
+   Final Professional Style.css
+========================================================= */
+
+body {
+    background: linear-gradient(135deg, #eef2f7, #dce7f5);
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+    max-width: 1100px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* Store Header */
+.store-title {
+    font-size: 34px;
+    font-weight: bold;
+    color: #0d6efd;
+    letter-spacing: 2px;
+}
+
+.store-subtitle {
+    color: #777;
+    font-size: 18px;
+}
+
+/* Receipt */
+.receipt-card {
+    max-width: 750px;
+    margin: auto;
+}
+
+.receipt-card hr {
+    border-top: 2px dashed #999;
+}
+
+.receipt-card table {
+    margin-top: 20px;
+}
+
+/* Table */
+.table td,
+.table th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: .3s;
+}
+
+.table tbody tr:hover {
+    background: #eef7ff;
+}
+
+/* Barcode */
+#barcodeInput {
+    height: 55px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn {
+    font-weight: bold;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* Consistent Smart Bazaar Go Back Button */
+.sb-go-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 18px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    border: 1.5px solid #064E3B;
+    color: #064E3B;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.10);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.sb-go-back:hover {
+    background: #064E3B;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(6, 78, 59, 0.18);
+}
+
+body.dark-mode .sb-go-back {
+    background: #173D32;
+    border-color: #DCE8DF;
+    color: #F5F0E6;
+}
+
+body.dark-mode .sb-go-back:hover {
+    background: #DCE8DF;
+    color: #064E3B;
+}
+
+/* Totals */
+.text-success {
+    font-size: 30px;
+}
+
+/* Payment Dropdown */
+#paymentMethod {
+    height: 50px;
+    font-size: 18px;
+}
+
+/* Barcode Animation */
+.scan-glow {
+    animation: scanGlow .7s;
+}
+
+@keyframes scanGlow {
+    0% { background: white; }
+    40% { background: #c8ffd3; }
+    100% { background: white; }
+}
+
+/* Quantity Animation */
+.quantity-updated {
+    animation: quantityFlash .6s;
+}
+
+@keyframes quantityFlash {
+    0% { transform: scale(1); }
+    50% {
+        transform: scale(1.18);
+        color: #198754;
+    }
+    100% { transform: scale(1); }
+}
+
+/* Spinner */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: .3s;
+    z-index: 9999;
+}
+
+.spinner-overlay.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.loader {
+    width: 70px;
+    height: 70px;
+    border: 8px solid #ddd;
+    border-top: 8px solid #0d6efd;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+/* Success Popup */
+.success-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(.7);
+    width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,.30);
+    visibility: hidden;
+    opacity: 0;
+    transition: .3s;
+    z-index: 10000;
+}
+
+.success-popup.show {
+    visibility: visible;
+    opacity: 1;
+    animation: popupBounce .45s ease;
+    transform: translate(-50%,-50%) scale(1);
+}
+
+.checkmark-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.checkmark {
+    width: 90px;
+    height: 90px;
+}
+
+.checkmark-circle {
+    stroke: #28a745;
+    stroke-width: 3;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    animation: strokeCircle .6s ease forwards;
+}
+
+.checkmark-check {
+    stroke: #28a745;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: strokeCheck .4s .6s ease forwards;
+}
+
+#reader {
+    width: 100%;
+    min-height: 350px;
+}
+
+@keyframes strokeCircle {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes strokeCheck {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+
+    .btn {
+        display: none !important;
+    }
+
+    .receipt-card {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .receipt-card hr {
+        border-top: 1px dashed black;
+    }
+
+    .table {
+        border: 1px solid black;
+    }
+
+    .table th,
+    .table td {
+        border: 1px solid black;
+    }
+
+    .store-title {
+        color: black;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .store-title {
+        font-size: 28px;
+    }
+
+    .receipt-card {
+        width: 100%;
+    }
+
+    .text-success {
+        font-size: 24px;
+    }
+}
+
+@keyframes popupBounce {
+    0% {
+        transform: translate(-50%,-50%) scale(.5);
+    }
+    70% {
+        transform: translate(-50%,-50%) scale(1.08);
+    }
+    100% {
+        transform: translate(-50%,-50%) scale(1);
+    }
+}
+
+/* Theme Toggle */
+.theme-toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #212529;
+    font-size: 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: linear-gradient(135deg,#15171c,#0e1014);
+    color: #e9ecef;
+}
+
+body.dark-mode .card {
+    background: #1e2128;
+    color: #e9ecef;
+    box-shadow: 0 10px 25px rgba(0,0,0,.5);
+}
+
+body.dark-mode .store-title {
+    color: #5b9dff;
+}
+
+body.dark-mode .store-subtitle,
+body.dark-mode .text-muted {
+    color: #9aa0a8 !important;
+}
+
+body.dark-mode .table {
+    --bs-table-bg: #262b33;
+    --bs-table-color: #e9ecef;
+    --bs-table-border-color: #3a3f4a;
+    --bs-table-hover-bg: #2d323c;
+    --bs-table-hover-color: #e9ecef;
+    --bs-table-striped-bg: #2a2f38;
+    --bs-table-striped-color: #e9ecef;
+}
+
+body.dark-mode #barcodeInput,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background: #262b33;
+    color: #e9ecef;
+    border-color: #3a3f4a;
+}
+
+body.dark-mode .form-select {
+    color-scheme: dark;
+}
+
+body.dark-mode .form-control::placeholder {
+    color: #8b929b;
+}
+
+body.dark-mode .modal-content {
+    background: #1e2128;
+    color: #e9ecef;
+}
+
+body.dark-mode .btn-close {
+    filter: invert(1);
+}
+
+body.dark-mode .success-popup {
+    background: #1e2128;
+    color: #e9ecef;
+}
+
+body.dark-mode .receipt-card hr {
+    border-top: 2px dashed #4a4f5a;
+}
+
+body.dark-mode hr {
+    border-color: #3a3f4a;
+}
+
+body.dark-mode .theme-toggle-btn {
+    background: #1e2128;
+    color: #f1c40f;
+    box-shadow: 0 4px 14px rgba(0,0,0,.5);
+}
+
+@media print {
+    body.dark-mode {
+        background: white;
+        color: black;
+    }
+
+    .theme-toggle-btn {
+        display: none !important;
+    }
+}
+
+/* Recommendations */
+#recommendationsCard {
+    animation: fadeSlideIn .35s ease;
+}
+
+.recommend-item {
+    height: 100%;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    text-align: center;
+    transition: .2s;
+}
+
+.recommend-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+body.dark-mode .recommend-item {
+    background: #262b33;
+    border-color: #3a3f4a;
+    color: #e9ecef;
+}
+
+body.dark-mode .recommend-item:hover {
+    box-shadow: 0 8px 18px rgba(0,0,0,.45);
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== SMART BAZAAR PAGE-SPECIFIC THEMES ===== */
+
+/* Shared typography inside Scan & Go and Receipt */
+body.scan-go-page,
+body.payment-receipt-page {
+    position: relative;
+    color: #173D32 !important;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+}
+
+/* 1. Scan & Go Page: Barcode & Technology Pale Mint Theme */
+body.scan-go-page {
+    background-color: #EDF4EF !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg width='140' height='96' viewBox='0 0 140 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23064E3B' fill-opacity='0.04'%3E%3Crect x='14' y='18' width='3' height='60'/%3E%3Crect x='20' y='18' width='1.5' height='60'/%3E%3Crect x='25' y='18' width='5' height='60'/%3E%3Crect x='34' y='18' width='2' height='60'/%3E%3Crect x='40' y='18' width='4' height='60'/%3E%3Crect x='48' y='18' width='1.5' height='60'/%3E%3Crect x='54' y='18' width='3.5' height='60'/%3E%3Crect x='92' y='14' width='2' height='40'/%3E%3Crect x='97' y='14' width='4' height='40'/%3E%3Crect x='104' y='14' width='1.5' height='40'/%3E%3Crect x='109' y='14' width='3' height='40'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(180deg, #E8F1EB 0%, #F3F8F5 55%, #E7F0EA 100%) !important;
+}
+
+body.scan-go-page::before,
+body.scan-go-page::after {
+    content: "";
+    position: fixed;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+}
+
+body.scan-go-page::before {
+    top: 22px;
+    right: 24px;
+    border-top: 3px solid #E87532;
+    border-right: 3px solid #E87532;
+    border-radius: 0 14px 0 0;
+}
+
+body.scan-go-page::after {
+    bottom: 22px;
+    left: 24px;
+    border-bottom: 3px solid #064E3B;
+    border-left: 3px solid #064E3B;
+    border-radius: 0 0 0 14px;
+}
+
+/* 2. Receipt / Payment Confirmation Page: Clean Neutral Payment Theme */
+body.payment-receipt-page {
+    background-color: #F4F5F2 !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23064E3B' stroke-opacity='0.04' stroke-width='1'%3E%3Crect x='16' y='24' width='64' height='42' rx='6'/%3E%3Cline x1='16' y1='36' x2='80' y2='36'/%3E%3Ccircle cx='66' cy='52' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(160deg, #F7F5F0 0%, #ECEFEB 100%) !important;
+}
+
+body.scan-go-page .container,
+body.payment-receipt-page .container {
+    position: relative;
+    z-index: 5;
+}
+
+/* Clean White Cards on Both Scan & Go and Receipt */
+body.scan-go-page .card,
+body.payment-receipt-page .receipt-card {
+    background: #FFFFFF !important;
+    color: #173D32 !important;
+    border: 1px solid #CFE0D5;
+    border-radius: 18px;
+    box-shadow: 0 8px 26px rgba(6, 78, 59, 0.08);
+}
+
+body.payment-receipt-page .receipt-card {
+    border-top: 5px solid #064E3B;
+}
+
+.checkout-summary-panel {
+    background: #F5F9F6;
+    border: 1px solid #D3E2D8;
+}
+
+.store-title,
+body.dark-mode .store-title {
+    color: #064E3B !important;
+}
+
+.store-subtitle,
+body.dark-mode .store-subtitle {
+    color: #51665B !important;
+}
+
+h3, h4, h5, h6,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #064E3B;
+}
+
+#barcodeInput,
+.form-control,
+.form-select,
+body.dark-mode #barcodeInput,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background: #FFFFFF !important;
+    color: #173D32 !important;
+    border: 1px solid #B7CCBF !important;
+    border-radius: 10px;
+}
+
+.form-control::placeholder {
+    color: #71877A !important;
+}
+
+/* Green for Primary Shopping & Checkout Actions */
+.btn-primary,
+.btn-success,
+body.dark-mode .btn-primary,
+body.dark-mode .btn-success {
+    background: #064E3B !important;
+    border-color: #064E3B !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+    background: #053E2F !important;
+    border-color: #053E2F !important;
+}
+
+/* Orange for Scanning & Voice Actions */
+.btn-sb-scan,
+.btn-warning,
+body.dark-mode .btn-warning {
+    background: #E87532 !important;
+    border-color: #E87532 !important;
+    color: #FFFFFF !important;
+    min-height: 48px;
+}
+
+.btn-sb-scan:hover,
+.btn-warning:hover {
+    background: #C95F24 !important;
+    border-color: #C95F24 !important;
+}
+
+.btn-sb-scan-outline {
+    background: #FFF4EC !important;
+    border: 1.5px solid #E87532 !important;
+    color: #B94E14 !important;
+    min-height: 48px;
+}
+
+.btn-sb-scan-outline:hover {
+    background: #E87532 !important;
+    border-color: #E87532 !important;
+    color: #FFFFFF !important;
+}
+
+.table,
+body.dark-mode .table {
+    --bs-table-bg: #FFFFFF;
+    --bs-table-color: #173D32;
+    --bs-table-border-color: #C5D8CC;
+    --bs-table-hover-bg: #DCE8DF;
+    --bs-table-hover-color: #173D32;
+}
+
+.table thead,
+.table-dark {
+    --bs-table-bg: #064E3B;
+    --bs-table-color: #FFFFFF;
+    --bs-table-border-color: #064E3B;
+}
+
+hr,
+body.dark-mode hr {
+    border-color: #C5D8CC !important;
+}
+
+.text-success,
+body.dark-mode .text-success {
+    color: #064E3B !important;
+}
+
+.recommend-item,
+body.dark-mode .recommend-item {
+    background: #F9FCFA !important;
+    color: #173D32 !important;
+    border: 1px solid #C5D8CC;
+}
+
+.modal-content,
+body.dark-mode .modal-content {
+    background: #F5F0E6 !important;
+    color: #173D32 !important;
+}
+
+.success-popup,
+body.dark-mode .success-popup {
+    background: #DCE8DF !important;
+    color: #173D32 !important;
+}
+
+.theme-toggle-btn {
+    display: none !important;
+}
